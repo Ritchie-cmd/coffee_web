@@ -1,0 +1,38 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Lato',serif;
+}
+
+header{
+    height: 80px;
+    background: #1a0a00;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    color: white;
+}
+
+nav ul{
+    display: flex;
+    gap: 40px;
+    font-size: 20px;
+    list-style: none;
+}
+
+nav a{
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover{
+    color: yellow;
+    transform: translateY(-3px);
+}
+/* ==================================================================== */

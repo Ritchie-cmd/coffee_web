@@ -1,0 +1,282 @@
+
+/* to reset the default */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* this is for whole page */
+body{
+    background: #F5EFE6;
+    font-family: 'Lato', sans-serif;
+}
+/* for header */
+header{
+    position: sticky;/* Makes the header stay visible when the user scrolls. */
+    top: 0;/* Sticks the header to the very top of the page. */
+    z-index: 1000;/* Keeps the header above other elements so nothing covers it. */
+    height: 80px;
+    background: #3E2723;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    color: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,.15);
+    width: 100%;
+}
+nav ul{
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    
+}
+nav a{
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600px;
+    transition: .3s;
+}
+nav a:hover{
+    color: yellow;
+    transform: translateY(-3px);
+}
+
+.header-right{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.search-bar input{
+    width: 250px;
+    padding: 12px 18px;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    outline: none;
+    font-size: 18px;
+}
+
+.search-bar input:focus{
+    border-color:#D4A373;
+}
+
+.cart a{
+    border-color:#D4A373;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.cart a:hover{
+    background:#8D6E63;
+}
+
+.profile a{
+    border-color:#D4A373;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+.profile a:hover{
+    background:#8D6E63;
+}
+
+.logo h1{
+    font-size:36px;
+    letter-spacing:2px;
+    color: #D4A373;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.logout{
+    padding: 0px;
+    margin: 0px;
+}
+/* ==============================================================================================*/
+main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    min-height:calc(100vh - 80px);
+}
+.coffee-image img{
+    display: inline-block;
+    width: 800px;
+    height: auto;
+}
+
+.coffee-image img:hover{
+    transform: translateY(-10px);
+}
+
+.button a{
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 30px;
+    padding: 10px;
+    margin: 10px;
+    font-size: 30px;
+}
+.btn-login{
+    background: #d4a054;
+    color: #1a0a00;
+    border: none;
+}
+
+.btn-login:hover{
+    background: #e6b86a;
+    transform: translateY(-3px);
+}
+
+.btn-register{
+    background: #d4a054;
+    color: #1a0a00;
+    border: none;
+}
+
+.btn-register:hover{
+    background: #e6b86a;
+    transform: translateY(-3px);
+}
+/*===============================================================================*/
+footer{
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    color: black;
+    align-items: center;
+}
+
+.hero{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 80px;
+}
+
+.hero-text{
+    font-size: 50px;
+    color:#d4a054;
+}
+.hero-text p{
+    font-size: 22px;
+    margin: 20px 0;
+}
+/* ============= Menu Section =========================================*/
+
+.menu-section{
+    padding: 80px 60px;
+    text-align: center;
+}
+
+.menu-section h1{
+    font-size: 45px;
+    color: #3E2723;
+}
+
+.menu-section p{
+    color: #777;
+    margin-top: 10px;
+    margin-bottom:50px;
+    font-size: 18px;
+}
+
+.products{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+
+}
+
+.product{
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;/*hides any content that goes outside the boundaries of an element. If the content inside .box is larger than 200px × 100px, the extra part is cut off and not visible.*/
+    box-shadow:0 8px 20px rgba(0,0,0,.12); /* This adds a soft shadow around an element, making it look slightly raised.*/
+    transition: .3s; /* This makes changes happen smoothly over 3 seconds instead of instantly.*/
+    padding-bottom: 20px;
+}
+
+.product:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+}
+
+.product img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover; /* makes different-sized images look much more consistent.*/
+}
+ .product  h2{
+    margin-top: 20px;
+    color:#3E2723;
+    font-size: 28px;
+}
+
+.product h3{
+    color:#A0522D;
+    margin: 15px 0;
+    font-size: 24px;
+}
+
+.product button{
+    width: 85%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    transition: .3s;
+}
+/* =============================================== */
+
+/* =========================================== */
+.cart-btn{
+    background:#6F4E37;
+    color:white;
+}
+.cart-btn:hover{
+    background: #8D6E63;
+    transform: translateY(-3px);
+}
+
+.buy-btn{
+    background:#D4A373;
+    color:#1a0a00;
+    padding:15px 40px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+    transition:0.3s;
+    margin-top: 15px;
+}
+.buy-btn:hover{
+    background: #6F4E37;
+    color:white;
+    transform: translateY(-3px);
+}
+
+.buy-btn:active{
+    transform:scale(.98);
+}
+/* ============================================ */
+

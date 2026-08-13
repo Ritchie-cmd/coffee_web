@@ -1,0 +1,43 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #F5EFE6;
+    font-family: 'Lato', sans-serif;
+}
+header{
+    position: sticky;/* Makes the header stay visible when the user scrolls. */
+    top: 0;/* Sticks the header to the very top of the page. */
+    z-index: 1000;/* Keeps the header above other elements so nothing covers it. */
+    height: 80px;
+    background: #3E2723;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    color: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,.15);
+    width: 100%;
+}
+
+nav ul{
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    
+}
+nav a{
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600px;
+    transition: .3s;
+}
+nav a:hover{
+    color: yellow;
+    transform: translateY(-3px);
+}
