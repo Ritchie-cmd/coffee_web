@@ -36,7 +36,7 @@ nav a{
     display: inline-block;
     color: white;
     text-decoration: none;
-    font-size: 18px;
+    font-size: 15px;
     font-weight: 600px;
     transition: .3s;
 }
@@ -91,7 +91,7 @@ nav a:hover{
 }
 
 .logo h1{
-    font-size:36px;
+    font-size: 20px;
     letter-spacing:2px;
     color: #D4A373;
     letter-spacing: 2px;
@@ -168,7 +168,7 @@ footer{
 }
 
 .hero-text{
-    font-size: 50px;
+    font-size: 40px;
     color:#d4a054;
 }
 .hero-text p{
@@ -180,15 +180,16 @@ footer{
 .menu-section{
     padding: 80px 60px;
     text-align: center;
+    background:#1a0a00;;
 }
 
 .menu-section h1{
     font-size: 45px;
-    color: #3E2723;
+    color: #cb7b6d;
 }
 
 .menu-section p{
-    color: #777;
+    color: #f5f1f1;
     margin-top: 10px;
     margin-bottom:50px;
     font-size: 18px;
@@ -223,7 +224,7 @@ footer{
  .product  h2{
     margin-top: 20px;
     color:#3E2723;
-    font-size: 28px;
+    font-size: 25px;
 }
 
 .product h3{
@@ -242,6 +243,13 @@ footer{
     font-size: 17px;
     font-weight: bold;
     transition: .3s;
+}
+
+.product p{
+    color: #100f0f;
+    margin-top: 10px;
+    margin-bottom:50px;
+    font-size: 18px;
 }
 /* =============================================== */
 

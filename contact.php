@@ -12,12 +12,12 @@
                 <h1>☕Contact ME</h1>
                 <nav>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="AboutUs.html">About Us</a></li>
-                        <li><a href="Menu.html">Menu</a></li>
-                        <li><a href="testimonials.html">Testimonials</a></li>
-                        <li><a href="galary.html">Galary</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="index.php">Home</a></li>
+                        <li><a href="AboutUs.php">About Us</a></li>
+                        <li><a href="index.php#menu">Menu</a></li>
+                        <li><a href="testimonials.php">Testimonials</a></li>
+                        <li><a href="galary.php">Galary</a></li>
+                        <li><a href="contact.php">Contact</a></li>
                     </ul>
                 </nav>
             </header>

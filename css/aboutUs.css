@@ -5,12 +5,13 @@
 }
 
 body{
+    background: #1a0a00;
     font-family: 'Lato',serif;
 }
 
 header{
     height: 80px;
-    background: #1a0a00;
+    background: #7a3306;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -35,4 +36,62 @@ nav a:hover{
     color: yellow;
     transform: translateY(-3px);
 }
-/* ==================================================================== */
+/* ==================HERO======================================*/
+
+.hero{
+    background-color: #fff8f0;
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 40px 50px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.hero h1{
+    font-size: 2.8rem;
+    color: #4b2e2e;
+    margin-bottom: 20px;
+    font-family: 'Georgia', serif;
+}
+
+.text p{
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #5a4a42;
+    max-width: 650px;
+    margin: 0 auto;
+}
+/* ================== MAIN SECTION================================================== */
+
+.menu-section{
+    padding: 80px 60px;
+    text-align: center;
+}
+
+.aboutUs{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.aboutme{
+    background: white;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.12); /* This adds a soft shadow around an element, making it look slightly raised.*/
+    transition: .3s; /* This makes changes happen smoothly over 3 seconds instead of instantly.*/
+    padding-bottom: 20px;
+}
+
+.aboutme{
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+}
+
+.aboutme img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+

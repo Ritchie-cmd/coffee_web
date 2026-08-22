@@ -13,7 +13,7 @@
             <nav>
                 <ul>
                     <li><a href="index.php">Home</a></li>
-                    <li><a href="AboutUs.html">About Us</a></li>
+                    <li><a href="AboutUs.php">About Us</a></li>
                     <li><a href="testimonials.html">Testimonials</a></li>
                     <li><a href="galary.html">Galary</a></li>
                     <li><a href="contact.html">Contact</a></li>

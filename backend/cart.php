@@ -75,41 +75,55 @@ $cartItems = $cartStmt->fetchAll(PDO::FETCH_ASSOC); // This means: "All the cart
         </header>
     </div>
     
-
-    <?php $total = 0; ?>
+    <div class="cart-items">
+        <?php $total = 0; ?>
 
     <?php foreach($cartItems as $item): ?>
 
-        <?php 
+    <?php
+    $subtotal = $item["price"] * $item["quantity"];
+    $total += $subtotal;
+    ?>
 
-        $subtotal = $item["price"] * $item["quantity"];
-        $total += $subtotal;
+    <div class="cart-item">
 
-        ?>
-        <div class="cart-item">
-            <img src="../images/<?php echo $item["image"]; ?>" alt ="coffee" width="120">
+        <img src="../images/<?php echo $item["image"]; ?>" width="120">
 
-            <h2><?php echo $item["name"]; ?></h2>
-            <p>Price $<?php echo $item["price"]; ?></p>
-            <p>Quantity:
-                <form action="update_quantity.php" method="POST">
-                    <input type="hidden" name="product_id" value="<?php echo $item["product_id"]; ?>">
-                    <button name= "action" value="increase">+</button>
-                    <button name= "action" value="decrease">-</button>
-                    <button name="action"value="delete">Remove all</button>
-                    <?php echo $item["quantity"]; ?></p>
-                </form>
+        <h2><?php echo $item["name"]; ?></h2>
 
-    
+        <p>Price: $<?php echo $item["price"]; ?></p>
 
+        <p>Quantity: <?php echo $item["quantity"]; ?></p>
 
-            <p>$Subtotal: <?php echo $subtotal; ?></p>
-            
+        <form action="update_quantity.php" method="POST">
+
+            <input
+                type="hidden"
+                name="product_id"
+                value="<?php echo $item["product_id"]; ?>"
+            >
+
+            <button class="cart-btn" name="action" value="increase">+</button>
+
+            <button class="cart-btn" name="action" value="decrease">-</button>
+
+            <button name="action" value="delete">
+                Remove all
+            </button>
+
+        </form>
+
+        <p>Subtotal: $<?php echo $subtotal; ?></p>
+
         </div>
-
+        <?php endforeach; ?>
+    </div>
         <hr>
+    <p>$Total: <?php echo $total; ?> </p>
 
-        <p>$Total: <?php echo $total; ?> </p>
-    <?php endforeach; ?>
+    <form action="checkout.php" method="GET">
+    <button class="checkout-btn" type="submit">Checkout</button>
+</form>
+
 </body>
 </html>

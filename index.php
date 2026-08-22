@@ -63,10 +63,10 @@ if($isLogin){
             <nav>
                 <ul>
                     <li><a href="index.php">Home</a></li>
-                    <li><a href="AboutUs.html">About Us</a></li>
-                    <li><a href="testimonials.html">Testimonials</a></li>
-                    <li><a href="galary.html">Galary</a></li>
-                    <li><a href="coffee.html">Contact</a></li>
+                    <li><a href="AboutUs.php">About Us</a></li>
+                    <li><a href="testimonials.php">Testimonials</a></li>
+                    <li><a href="galary.php">Galary</a></li>
+                    <li><a href="contact.php">Contact</a></li>
                 </ul>
             </nav>
 
@@ -86,8 +86,8 @@ if($isLogin){
 
                 <?php else: ?>
 
-                    <a href="login.html">Log in</a>
-                    <a href="register.html">Register</a>
+                    <a href="login.php">Log in</a>
+                    <a href="register.php">Register</a>
                 <?php endif; ?>
             </div>
 
@@ -123,7 +123,7 @@ if($isLogin){
         </main>
 
 
-        <section class ="menu-section">
+        <section id="menu" class="menu-section">
             <h1>Our Coffee</h1>
             <p>Freshly brewed every day with premium beans.</p>
             <div class="products">
