@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', serif;
+    background: #F5EFE6;
+    color: #3E2723;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    height: 80px;
+    background: #3E2723;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 40px;
+
+    color: white;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+nav a:hover {
+    color: #D7A86E;
+}
+
+
+/* =========================
+   PROFILE
+========================= */
+
+main {
+    padding: 70px 20px;
+}
+
+main section {
+    text-align: center;
+}
+
+main section > div {
+    max-width: 500px;
+    margin: auto;
+}
+
+main section h1 {
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+main section > div > div {
+    background: #FFFDF8;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 8px 25px rgba(62, 39, 35, .12);
+}
+
+
+/* =========================
+   PROFILE IMAGE
+========================= */
+
+main img {
+    width: 130px;
+    height: 130px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    margin-bottom: 25px;
+
+    border: 4px solid #D7A86E;
+}
+
+
+/* =========================
+   USER INFORMATION
+========================= */
+
+main p {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+main p:first-of-type {
+    font-weight: bold;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.profile-btn,
+.cart-btn,
+.logout-btn {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px;
+
+    margin-top: 15px;
+
+    border-radius: 30px;
+
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    border: none;
+
+    cursor: pointer;
+}
+
+
+/* EDIT PROFILE */
+
+.profile-btn {
+    background: #6F4E37;
+    color: white;
+}
+
+
+/* MY ORDERS */
+
+.cart-btn {
+    background: #D7A86E;
+    color: #3E2723;
+}
+
+
+/* LOG OUT */
+
+.logout-btn {
+    background: #3E2723;
+    color: white;
+}
+
+
+/* =========================
+   HOVER
+========================= */
+
+.profile-btn:hover,
+.cart-btn:hover,
+.logout-btn:hover {
+    opacity: .85;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    header {
+        height: auto;
+
+        padding: 20px;
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    nav ul {
+        gap: 15px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+    main {
+        padding: 50px 20px;
+    }
+
+    main section h1 {
+        font-size: 32px;
+    }
+
+}
