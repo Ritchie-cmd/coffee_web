@@ -19,7 +19,7 @@ $conn = $db->connect();
 $sql = "SELECT * FROM products";
 
 $stmt = $conn->prepare($sql);
-$stmt->execute();
+$stmt->execute(); 
 $products =$stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // count cart 
@@ -110,8 +110,8 @@ if($isLogin){
                     <p>Relax, recharge, and create unforgettable moments with every sip.</p>
 
                     <div class="button">
-                        <a href="login.html" class="btn-login">Order Now</a>
-                        <a href="register.html" class="btn-register">View Menu</a>
+                        
+                        <a href="index.php#menu" class="btn-register">View Menu</a>
                     </div>
                 </div>
 
@@ -149,7 +149,7 @@ if($isLogin){
                 <h2><?php echo $product["name"]; ?></h2>
                 <p><?php echo $product["description"]; ?></p>
                 <p>$<?php echo $product["price"]; ?></p>
-
+                <?php if($isLogin): ?>
                 <form action="backend/add_to_cart.php" method="POST">
                     <input type="hidden" name="product_id" value="<?php echo $product["id"]; ?>">
                     <button class="cart-btn">🛒Add to Cart</button>
@@ -158,6 +158,11 @@ if($isLogin){
                     <input type="hidden" name="product_id" value="...">
                     <button type="submit" class="buy-btn">Buy Now</button>
                 </form>
+                <?php else: ?>
+                <a href="login.php"class="cart-btn">🛒Add to Cart</a>
+                <a href="login.php"class="buy-btn">Buy Now</a>
+                </form>
+                <?php endif; ?>
                 
                 <!--<a href="loading.php" class="buy-btn">Buy now</a>-->
             </div>

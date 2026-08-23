@@ -17,7 +17,6 @@
                     <li><a href="testimonials.html">Testimonials</a></li>
                     <li><a href="galary.html">Galary</a></li>
                     <li><a href="contact.html">Contact</a></li>
-                    <li><a href="logout.html">LogOut</a></li>
                 </ul>
             </nav>
         </header>

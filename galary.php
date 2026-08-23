@@ -1,3 +1,20 @@
+<?php
+
+session_start();
+
+require_once 'backend/db_connection.php';
+
+$db = new Db();
+$conn = $db->connect();
+
+$gallary = "SELECT image, description, upload_at FROM gallery";
+
+$gallaryStmt = $conn->prepare($gallary);
+$gallaryStmt->execute();
+
+$galary = $gallaryStmt->fetchAll(PDO::FETCH_ASSOC);
+
+?>
 <!DOCTYPE html>
 <html>
 
@@ -22,6 +39,32 @@
                 </ul>
             </nav>
         </header>
+
+        <main>
+            <section>
+                <div>
+                    <form action="backend/process_galary.php" method="POST" enctype="multipart/form-data">
+                        <label for="description">Describe:</label>
+                        <textarea name="description" id="description" placeholder="Say something"></textarea>
+                        <label for="image">Upload Image:</label>
+                        <input type="file" name="image" id="image" accept="image/*" required>
+                        <button type="submit">Upload</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <section class="galary">
+            <div class="text">
+                <?php foreach($galary as $images): ?>
+                    <div class="display-galary">
+                        <img src="<?php echo $images["image"]; ?>" alt="images">
+                        <p>Description: <?php echo $images["description"]; ?></p>
+                        <p>Uploaded at: <?php echo $images["upload_at"]; ?></p>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </section>
     </div>
 </body>
 

@@ -129,16 +129,7 @@ main{
     margin: 10px;
     font-size: 30px;
 }
-.btn-login{
-    background: #d4a054;
-    color: #1a0a00;
-    border: none;
-}
 
-.btn-login:hover{
-    background: #e6b86a;
-    transform: translateY(-3px);
-}
 
 .btn-register{
     background: #d4a054;
@@ -257,6 +248,16 @@ footer{
 .cart-btn{
     background:#6F4E37;
     color:white;
+    padding:15px 40px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+    display:inline-block;
+    transition:0.3s;
+    margin-top: 15px;
 }
 .cart-btn:hover{
     background: #8D6E63;
