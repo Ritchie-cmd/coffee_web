@@ -47,7 +47,7 @@
                     </form>
                     <p class="login-link">
                         ALREADY HAVE AN ACCOUNT
-                        <a href="login.html">Log in</a>
+                        <a href="login.php">Log in</a>
                     </p>
                 </div>
 

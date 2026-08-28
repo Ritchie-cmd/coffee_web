@@ -18,6 +18,6 @@ $sql = "INSERT INTO users(fullname, email, password) VALUES (?,?,?)";
 $stmt = $db->connect()->prepare($sql);
 $stmt->execute([$fullname, $email, $password]);
 
-header('Location: ../login.html');
+header('Location: ../login.php');
 
 ?>

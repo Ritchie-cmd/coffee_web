@@ -14,9 +14,9 @@
                 <ul>
                     <li><a href="index.php">Home</a></li>
                     <li><a href="AboutUs.php">About Us</a></li>
-                    <li><a href="testimonials.html">Testimonials</a></li>
-                    <li><a href="galary.html">Galary</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="testimonials.php">Testimonials</a></li>
+                    <li><a href="galary.php">Galary</a></li>
+                    <li><a href="contact.php">Contact</a></li>
                 </ul>
             </nav>
         </header>
@@ -36,7 +36,7 @@
                     </form>
                     <p class="register-link">
                         You dont have account yet?
-                        <a href="register.html">Register</a>
+                        <a href="register.php">Register</a>
                     </p>
                 </div>
 

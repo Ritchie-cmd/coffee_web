@@ -79,7 +79,7 @@ if($isLogin){
             <div class="profile">
                 <?php if($isLogin): ?>
                 <div class="cart">
-                    <a href="backend/cart.php">🛒Cart (<?php echo $cartCount; ?>)</a>
+                    <a href="backend/cart.php">🛒Cart (<span id="cart-count"><?php echo $cartCount; ?></span>)</a>
                 </div>
 
                 <a href="profile.php">👨‍💼profile</a>
@@ -150,10 +150,12 @@ if($isLogin){
                 <p><?php echo $product["description"]; ?></p>
                 <p>$<?php echo $product["price"]; ?></p>
                 <?php if($isLogin): ?>
-                <form action="backend/add_to_cart.php" method="POST">
+
+                <form action="backend/add_to_cart.php" method="POST" class="add-cart-form">
                     <input type="hidden" name="product_id" value="<?php echo $product["id"]; ?>">
-                    <button class="cart-btn">🛒Add to Cart</button>
+                    <button type="submit" class="buy-btn">🛒 Add to Cart</button>
                 </form>
+
                 <form action="backend/buy_now.php" method="POST">
                     <input type="hidden" name="product_id" value="...">
                     <button type="submit" class="buy-btn">Buy Now</button>
@@ -161,7 +163,7 @@ if($isLogin){
                 <?php else: ?>
                 <a href="login.php"class="cart-btn">🛒Add to Cart</a>
                 <a href="login.php"class="buy-btn">Buy Now</a>
-                </form>
+                
                 <?php endif; ?>
                 
                 <!--<a href="loading.php" class="buy-btn">Buy now</a>-->
@@ -176,6 +178,30 @@ if($isLogin){
         </footer>
     </div>
 
+
+
 </body>
+
+<script>
+    const cartForms = document.querySelectorAll(".add-cart-form");// this line find all the element that have the class ".add-cart-form"
+    cartForms.forEach(function(form){// foreach()
+    form.addEventListener("submit",function(event){//when this form is submitted, run this function
+        event.preventDefault();
+        const formData = new FormData(form);// this take informaation from your form [ So FormData essentially prepares: product_id = 3]
+        fetch("backend/add_to_cart.php",{// this mean send a request to add_to_cart.php
+            method: "POST",             // we are suing methos post because php expect product id
+            body: formData
+        })
+        .then(response => response.text()) // take the PHP response then convert it into text
+        .then(data => {                     // means did php say success
+            data = data.trim();
+            document.querySelector("#cart-count").textContent = data;
+        })
+            .catch(error => {
+                console.error(error);
+            });
+    });
+    });
+</script>
 
 </html>

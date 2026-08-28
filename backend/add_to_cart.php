@@ -39,7 +39,11 @@ if($existingProduct){
 }
 
 
-header("Location: ../index.php#products");
-exit;
+$countSql = "SELECT COUNT(*) FROM cart WHERE user_id = ?";
+$countStmt = $conn->prepare($countSql);
+$countStmt->execute([$user_id]);
+$cartCount = $countStmt->fetchColumn();
+
+echo $cartCount;
 
 ?>
