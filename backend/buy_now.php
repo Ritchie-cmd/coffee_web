@@ -22,8 +22,7 @@ $product_id = $_POST["product_id"];
 
 
 // CHECK IF THE PRODUCT IS ALREADY IN THE CART
-$checkSql = "SELECT * FROM cart 
-             WHERE user_id = ? AND product_id = ?";
+$checkSql = "SELECT * FROM cart WHERE user_id = ? AND product_id = ?";
 
 $checkStmt = $conn->prepare($checkSql);
 
@@ -43,21 +42,12 @@ if($existingProduct){
     // Product does not exist,
     // so add it with quantity 1.
 
-    $insertSql = "INSERT INTO cart(user_id, product_id, quantity)
-                  VALUES (?, ?, ?)";
+    $insertSql = "INSERT INTO cart(user_id, product_id, quantity) VALUES (?, ?, ?)";
 
     $insertStmt = $conn->prepare($insertSql);
-
-    $insertStmt->execute([
-        $user_id,
-        $product_id,
-        1
-    ]);
+    $insertStmt->execute([$user_id, $product_id, 1]);
 }
 
-
-// Go to cart
-header("Location: ../backend/cart.php");
-exit;
+echo "success";
 
 ?>

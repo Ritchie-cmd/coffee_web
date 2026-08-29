@@ -27,7 +27,7 @@ $products =$stmt->fetchAll(PDO::FETCH_ASSOC);
 // since we are gonna count annd find the row that base on user id
 $cartCount = 0;// let initialize it incase the user is not log in
 if($isLogin){
-    $cartsql = "SELECT COUNT(*) FROM cart WHERE user_id = ?";
+    $cartsql = "SELECT COALESCE(SUM(quantity),0) FROM cart WHERE user_id = ?";
     /*
     SELECT = GET SOMETHING FROM DATA
     COUNT(*) = COUNTING THE NUMBER OF ROWS
@@ -37,7 +37,6 @@ if($isLogin){
     $cartStmt = $conn->prepare($cartsql);
     $cartStmt->execute([$_SESSION["user_id"]]);// when user log in it get the user id
     $cartCount = $cartStmt->FetchColumn();// GET THE RESULT
-
 }
 
 ?>
@@ -156,10 +155,11 @@ if($isLogin){
                     <button type="submit" class="buy-btn">🛒 Add to Cart</button>
                 </form>
 
-                <form action="backend/buy_now.php" method="POST">
-                    <input type="hidden" name="product_id" value="...">
+                <form action="backend/buy_now.php" method="POST" class="buy-now-form">
+                    <input type="hidden" name="product_id" value="<?php echo $product["id"]; ?>">
                     <button type="submit" class="buy-btn">Buy Now</button>
                 </form>
+
                 <?php else: ?>
                 <a href="login.php"class="cart-btn">🛒Add to Cart</a>
                 <a href="login.php"class="buy-btn">Buy Now</a>
@@ -201,6 +201,28 @@ if($isLogin){
                 console.error(error);
             });
     });
+    }); 
+
+    const buyForm = document.querySelectorAll(".buy-now-form");
+    buyForm.forEach(function(form){
+        form.addEventListener("submit",function(event){
+            event.preventDefault();
+            const formData = new FormData(form);
+            fetch("backend/buy_now.php",{
+                method: "POST",
+                body:formData
+            })
+            .then(response => response.text())
+            .then(data => {
+                data = data.trim();
+                if(data = "success"){
+                    window.location.href = "backend/cart.php";
+                }
+            })
+            .catch(error => {
+                console.error(error);
+            });
+        });
     });
 </script>
 

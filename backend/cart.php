@@ -108,7 +108,7 @@ $cartItems = $cartStmt->fetchAll(PDO::FETCH_ASSOC); // This means: "All the cart
             <button class="cart-btn" name="action" value="decrease">-</button>
 
             <button name="action" value="delete">
-                Remove all
+                Remove
             </button>
 
         </form>

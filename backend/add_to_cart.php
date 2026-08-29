@@ -39,7 +39,7 @@ if($existingProduct){
 }
 
 
-$countSql = "SELECT COUNT(*) FROM cart WHERE user_id = ?";
+$countSql = "SELECT COALESCE(SUM(quantity),0) FROM cart WHERE user_id = ?";
 $countStmt = $conn->prepare($countSql);
 $countStmt->execute([$user_id]);
 $cartCount = $countStmt->fetchColumn();
